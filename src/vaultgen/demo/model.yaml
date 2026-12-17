@@ -1,0 +1,39 @@
+# Sepplpetters, a fictitious microbrewery: ingredients, brews and recipes.
+name: brewery
+record_source: brewery_erp
+
+hubs:
+  - name: ingredient
+    business_key: ingredient_code
+    source: stg_ingredients
+  - name: brew
+    business_key: brew_no
+    source: stg_brews
+
+links:
+  - name: brew_ingredient
+    hubs: [brew, ingredient]
+    source: stg_brew_ingredients
+
+satellites:
+  - name: ingredient_details
+    parent: ingredient
+    source: stg_ingredients
+    attributes:
+      name: VARCHAR
+      category: VARCHAR
+      supplier: VARCHAR
+      price_per_kg: DECIMAL(8, 2)
+  - name: brew_status
+    parent: brew
+    source: stg_brews
+    attributes:
+      beer_style: VARCHAR
+      brewer: VARCHAR
+      volume_l: INTEGER
+      status: VARCHAR
+  - name: brew_ingredient_amount
+    parent: brew_ingredient
+    source: stg_brew_ingredients
+    attributes:
+      amount_kg: DECIMAL(8, 2)

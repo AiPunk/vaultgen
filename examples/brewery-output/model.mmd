@@ -1,0 +1,18 @@
+flowchart LR
+    hub_ingredient["HUB ingredient<br/><small>ingredient_code</small>"]
+    hub_brew["HUB brew<br/><small>brew_no</small>"]
+    link_brew_ingredient{{"LINK brew_ingredient"}}
+    link_brew_ingredient --- hub_brew
+    link_brew_ingredient --- hub_ingredient
+    sat_ingredient_details(["SAT ingredient_details<br/><small>4 attributes</small>"])
+    hub_ingredient --- sat_ingredient_details
+    sat_brew_status(["SAT brew_status<br/><small>4 attributes</small>"])
+    hub_brew --- sat_brew_status
+    sat_brew_ingredient_amount(["SAT brew_ingredient_amount<br/><small>1 attribute</small>"])
+    link_brew_ingredient --- sat_brew_ingredient_amount
+    classDef hub fill:#222,color:#fff,stroke:#222
+    classDef link fill:#888,color:#fff,stroke:#888
+    classDef sat fill:#fff,color:#222,stroke:#222
+    class hub_ingredient,hub_brew hub
+    class link_brew_ingredient link
+    class sat_ingredient_details,sat_brew_status,sat_brew_ingredient_amount sat

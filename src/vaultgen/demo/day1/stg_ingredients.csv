@@ -1,0 +1,6 @@
+ingredient_code,name,category,supplier,price_per_kg
+MALT-PILS,Pilsner malt,malt,Mälzerei Huber,1.20
+MALT-MUN,Munich malt,malt,Mälzerei Huber,1.35
+HOP-HALL,Hallertauer Mittelfrüh,hops,Hopfenhof Wolnzach,24.00
+HOP-PERLE,Perle,hops,Hopfenhof Wolnzach,19.50
+YEAST-W34,Saflager W-34/70,yeast,Hefebank Weihenstephan,95.00
